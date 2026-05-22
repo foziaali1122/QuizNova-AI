@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ quiz.title }}</title>
+
+<style>
+
+body{
+background:
+#0f172a;
+
+font-family:Arial;
+padding:40px;
+color:white;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+margin-bottom:30px;
+}
+
+.timer{
+background:#dc2626;
+padding:15px 25px;
+border-radius:14px;
+font-size:22px;
+font-weight:bold;
+}
+
+.question-box{
+
+background:
+rgba(255,255,255,.08);
+
+padding:30px;
+margin-bottom:25px;
+border-radius:25px;
+}
+
+.question{
+font-size:22px;
+margin-bottom:20px;
+}
+
+.option{
+display:block;
+padding:18px;
+background:#1e293b;
+margin-bottom:15px;
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+.option:hover{
+background:#334155;
+}
+
+.submit-btn{
+width:100%;
+padding:20px;
+border:none;
+border-radius:20px;
+
+background:
+linear-gradient(
+to right,
+#22c55e,
+#16a34a
+);
+
+font-size:22px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top">
+
+<h1>
+{{ quiz.title }}
+</h1>
+
+<div class="timer">
+⏳ <span id="time">10:00</span>
+</div>
+
+</div>
+
+<form
+method="POST"
+action="/result/"
+id="quizForm"
+>
+
+{% csrf_token %}
+
+<input
+type="hidden"
+name="student_name"
+value="{{ student_name }}"
+>
+
+<input
+type="hidden"
+name="contact"
+value="{{ contact }}"
+>
+
+<input
+type="hidden"
+name="quiz_id"
+value="{{ quiz.id }}"
+>
+
+<input
+type="hidden"
+name="total"
+value="{{ questions|length }}"
+>
+
+{% for q in questions %}
+
+<div class="question-box">
+
+<div class="question">
+{{ forloop.counter }}.
+{{ q.question }}
+</div>
+
+<label class="option">
+<input
+type="radio"
+name="question_{{ q.id }}"
+value="{{ q.option1 }}"
+>
+{{ q.option1 }}
+</label>
+
+<label class="option">
+<input
+type="radio"
+name="question_{{ q.id }}"
+value="{{ q.option2 }}"
+>
+{{ q.option2 }}
+</label>
+
+<label class="option">
+<input
+type="radio"
+name="question_{{ q.id }}"
+value="{{ q.option3 }}"
+>
+{{ q.option3 }}
+</label>
+
+<label class="option">
+<input
+type="radio"
+name="question_{{ q.id }}"
+value="{{ q.option4 }}"
+>
+{{ q.option4 }}
+</label>
+
+<input
+type="hidden"
+name="correct_question_{{ q.id }}"
+value="{{ q.correct_answer }}"
+>
+
+</div>
+
+{% endfor %}
+
+<button class="submit-btn">
+Submit Quiz
+</button>
+
+</form>
+
+<script>
+
+let time =
+parseInt(
+"{{ quiz.timer }}"
+) * 60;
+
+function updateTimer(){
+
+let minutes =
+Math.floor(time / 60);
+
+let seconds =
+time % 60;
+
+document.getElementById(
+'time'
+).innerText =
+`${minutes}:${seconds
+.toString()
+.padStart(2,'0')}`;
+
+if(time <= 0){
+
+document.getElementById(
+'quizForm'
+).submit();
+
+}
+
+time--;
+
+}
+
+updateTimer();
+
+setInterval(
+updateTimer,
+1000
+);
+
+</script>
+
+</body>
+</html>

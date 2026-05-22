@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+
+    <style>
+
+        body{
+            background:
+            linear-gradient(
+            135deg,
+            #0f172a,
+            #1e293b);
+
+            font-family:Arial;
+            color:white;
+            padding:50px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:
+            rgba(255,255,255,.08);
+
+            backdrop-filter:
+            blur(15px);
+
+            border-radius:20px;
+            overflow:hidden;
+        }
+
+        th, td{
+            padding:20px;
+            text-align:center;
+        }
+
+        th{
+            background:#334155;
+        }
+
+        tr{
+            border-bottom:
+            1px solid rgba(255,255,255,.1);
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h1>
+ Student Ranking Leaderboard
+</h1>
+
+<table>
+
+<tr>
+    <th>Rank</th>
+    <th>Name</th>
+    <th>Contact</th>
+    <th>Marks</th>
+    <th>Total</th>
+</tr>
+
+{% for student in results %}
+
+<tr>
+
+    <td>
+        {{ forloop.counter }}
+    </td>
+
+    <td>
+        {{ student.student_name }}
+    </td>
+
+    <td>
+        {{ student.contact }}
+    </td>
+
+    <td>
+        {{ student.score }}
+    </td>
+
+    <td>
+        {{ student.total }}
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

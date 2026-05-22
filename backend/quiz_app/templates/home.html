@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Quiz System</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#0f172a,
+#1e293b,
+#111827
+);
+
+min-height:100vh;
+padding:40px;
+color:white;
+}
+
+.header{
+text-align:center;
+margin-bottom:50px;
+}
+
+.header h1{
+font-size:55px;
+margin-bottom:12px;
+}
+
+.header p{
+font-size:20px;
+color:#cbd5e1;
+}
+
+.quiz-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:30px;
+max-width:1200px;
+margin:auto;
+}
+
+.quiz-card{
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:
+blur(15px);
+
+border-radius:30px;
+padding:35px;
+
+transition:.3s;
+border:
+1px solid rgba(255,255,255,.1);
+
+box-shadow:
+0 8px 30px rgba(0,0,0,.3);
+}
+
+.quiz-card:hover{
+transform:
+translateY(-8px);
+}
+
+.quiz-title{
+font-size:30px;
+margin-bottom:15px;
+font-weight:bold;
+}
+
+.quiz-desc{
+color:#d1d5db;
+line-height:1.7;
+margin-bottom:25px;
+}
+
+.start-btn{
+width:100%;
+padding:18px;
+border:none;
+border-radius:16px;
+
+background:
+linear-gradient(
+to right,
+#6366f1,
+#8b5cf6);
+
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.start-btn:hover{
+transform:scale(1.02);
+}
+
+.empty{
+text-align:center;
+font-size:22px;
+color:#cbd5e1;
+margin-top:80px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>
+ AI Quiz System
+</h1>
+
+<p>
+Professional Online Quiz Platform
+</p>
+
+</div>
+
+{% if quizzes %}
+
+<div class="quiz-grid">
+
+{% for quiz in quizzes %}
+
+<div class="quiz-card">
+
+<div class="quiz-title">
+{{ quiz.title }}
+</div>
+
+<div class="quiz-desc">
+{{ quiz.description }}
+</div>
+
+<a href="/quiz/{{ quiz.id }}/">
+
+<button class="start-btn">
+Start Quiz
+</button>
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty">
+
+No Quiz Available Yet
+
+</div>
+
+{% endif %}
+
+</body>
+</html>
