@@ -26,9 +26,18 @@ SECRET_KEY = 'django-insecure-l_4uh0ss6y58&t1x584+=$k+5#@v8_^4dx(=rs_c425o+rnmrz
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    '*'
+    '.pythonanywhere.com'
 ]
 
+
+import os
+
+STATIC_URL = 'static/'
+
+STATIC_ROOT = os.path.join(
+    BASE_DIR,
+    'staticfiles'
+)
 
 # Application definition
 
@@ -117,14 +126,6 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-import os
-
-STATIC_URL = 'static/'
-
-STATIC_ROOT = os.path.join(
-    BASE_DIR,
-    'staticfiles'
-)
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
