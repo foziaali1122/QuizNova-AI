@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-
 class Quiz(models.Model):
 
     teacher = models.ForeignKey(
@@ -87,7 +86,9 @@ class Result(models.Model):
 
     quiz = models.ForeignKey(
         Quiz,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
     )
 
     score = models.IntegerField()

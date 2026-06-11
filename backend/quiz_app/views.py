@@ -5,6 +5,19 @@ from django.http import HttpResponse
 import openpyxl
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect
+from django.contrib.auth.models import Permission
+from django.contrib.auth import (
+    authenticate,
+    login,
+    logout
+)
+
+from django.contrib.auth.models import User
+from django.shortcuts import (
+    render,
+    redirect
+)
+
 
 def home(request):
 
@@ -183,7 +196,7 @@ def result_page(request):
         quiz=quiz,
         score=score,
         total=total
-)
+    )
     return render(
         request,
         'result.html',
@@ -308,13 +321,15 @@ def teacher_dashboard(request):
     )
 
 
-@login_required
+@login_required(
+    login_url='/teacher-login/'
+)
 def export_results(request):
 
-    results = Result.objects.all().order_by(
-        '-score'
-    )
-
+    results = Result.objects.filter(
+    teacher=request.user
+    ).order_by('-score')
+    
     workbook = openpyxl.Workbook()
 
     sheet = workbook.active
@@ -377,12 +392,95 @@ def export_results(request):
 
     return response
 
+
+def teacher_signup(request):
+
+    message = ""
+
+    if request.method == "POST":
+
+        username = request.POST.get(
+            'username'
+        )
+
+        email = request.POST.get(
+            'email'
+        )
+
+        password = request.POST.get(
+            'password'
+        )
+
+        confirm_password = request.POST.get(
+            'confirm_password'
+        )
+
+        if password != confirm_password:
+
+            message = (
+                "Passwords do not match"
+            )
+
+        elif User.objects.filter(
+            username=username
+        ).exists():
+
+            message = (
+                "Username already exists"
+            )
+
+        else:
+
+            user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+            user.is_staff = True
+            user.save()
+
+            permissions = Permission.objects.filter(
+                codename__in=[
+                    'add_quiz',
+                    'change_quiz',
+                    'delete_quiz',
+                    'view_quiz',
+
+                    'add_question',
+                    'change_question',
+                    'delete_question',
+                    'view_question',
+
+                    'view_result'
+                ]
+            )
+
+            user.user_permissions.set(
+                    permissions
+            )
+            
+
+            login(
+                request,
+                user
+            )
+
+            return redirect(
+                '/teacher/'
+            )
+
+    return render(
+        request,
+        'teacher_signup.html',
+        {
+            'message': message
+        }
+    )
+
 def teacher_login(request):
 
-    if request.user.is_authenticated:
-        return redirect('/dashboard/')
-
-    error = ""
+    message = ""
 
     if request.method == "POST":
 
@@ -408,11 +506,11 @@ def teacher_login(request):
             )
 
             return redirect(
-                '/dashboard/'
+                '/teacher/'
             )
 
         else:
-            error = (
+            message = (
                 "Invalid Username or Password"
             )
 
@@ -420,7 +518,7 @@ def teacher_login(request):
         request,
         'teacher_login.html',
         {
-            'error': error
+            'message': message
         }
     )
 
@@ -430,5 +528,5 @@ def teacher_logout(request):
     logout(request)
 
     return redirect(
-        '/teacher/'
+        '/teacher-login/'
     )

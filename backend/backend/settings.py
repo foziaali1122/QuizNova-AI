@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -26,9 +27,10 @@ SECRET_KEY = 'django-insecure-l_4uh0ss6y58&t1x584+=$k+5#@v8_^4dx(=rs_c425o+rnmrz
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    '.pythonanywhere.com'
+    '127.0.0.1',
+    'localhost',
+    'foiziaali.pythonanywhere.com'
 ]
-
 
 import os
 
@@ -134,4 +136,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/admin/login/'
 
-LOGIN_REDIRECT_URL = '/teacher-dashboard/'
+LOGIN_REDIRECT_URL = '/teacher/'

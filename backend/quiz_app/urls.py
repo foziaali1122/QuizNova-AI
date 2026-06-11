@@ -3,10 +3,26 @@ from . import views
 
 urlpatterns = [
 
-    # STUDENT SIDE
+    path('', views.home),
+
     path(
-        '',
-        views.home
+        'teacher-login/',
+        views.teacher_login
+    ),
+
+    path(
+        'teacher-signup/',
+        views.teacher_signup
+    ),
+
+    path(
+        'teacher/',
+        views.teacher_dashboard
+    ),
+
+    path(
+        'teacher-logout/',
+        views.teacher_logout
     ),
 
     path(
@@ -27,22 +43,6 @@ urlpatterns = [
     path(
         'result/',
         views.result_page
-    ),
-
-    # TEACHER SIDE
-    path(
-        'teacher/',
-        views.teacher_login
-    ),
-
-    path(
-        'dashboard/',
-        views.teacher_dashboard
-    ),
-
-    path(
-        'logout/',
-        views.teacher_logout
     ),
 
     path(

@@ -1,10 +1,5 @@
 from django.contrib import admin
 from .models import Quiz, Question, Result
-from django.contrib import admin
-
-admin.site.site_header = "AI Quiz Pro Teacher Panel"
-admin.site.site_title = "AI Quiz Pro"
-admin.site.index_title = "Manage Your Quiz System"
 
 
 @admin.register(Quiz)
@@ -50,7 +45,6 @@ class ResultAdmin(admin.ModelAdmin):
     list_display = (
         'student_name',
         'quiz',
-        'teacher',
         'score',
-        'total'
+        'teacher'
     )
